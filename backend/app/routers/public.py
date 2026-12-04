@@ -10,7 +10,7 @@ from ..models import (
     ResearchArea, Project, Tag, News, Event, GalleryCategory, GalleryImage,
     Testimonial, Sponsor, Link, Opening, Flowchart, FlowchartNode,
     FlowchartEdge, ContactInfo, BlogPost, SiteSetting, PublicationAuthor,
-    Download,
+    Download, ConferenceDeadline,
 )
 
 router = APIRouter(prefix="/api/public", tags=["public"])
@@ -145,10 +145,16 @@ def get_research_area(area_id: int, db: Session = Depends(get_db)):
             Person.id == area.contact_person_id
         ).first()
 
+    projects = db.query(Project).filter(
+        Project.research_area_id == area_id,
+        Project.is_active == True,
+    ).all()
+
     return {
         "area": area,
         "publications": publications,
         "contact_person": contact_person,
+        "projects": projects,
     }
 
 
@@ -166,7 +172,31 @@ def get_projects(
         query = query.filter(Project.research_area_id == area)
     if tag:
         query = query.join(Project.tags).filter(Tag.slug == tag)
-    return query.all()
+    items = query.all()
+    result = []
+    for proj in items:
+        result.append({
+            "id": proj.id,
+            "title": proj.title,
+            "summary": proj.summary,
+            "problem_statement": proj.problem_statement,
+            "description_html": proj.description_html,
+            "fields_text": proj.fields_text,
+            "people_text": proj.people_text,
+            "papers_talks": proj.papers_talks,
+            "links_json": proj.links_json,
+            "research_direction": proj.research_direction,
+            "image_path": proj.image_path,
+            "extra_images_json": proj.extra_images_json,
+            "status": proj.status,
+            "start_date": proj.start_date,
+            "end_date": proj.end_date,
+            "research_area_id": proj.research_area_id,
+            "research_area_title": proj.research_area.title if proj.research_area else None,
+            "tags": [t.name for t in proj.tags],
+            "is_active": proj.is_active,
+        })
+    return result
 
 
 @router.get("/news")
@@ -287,3 +317,11 @@ def get_downloads(db: Session = Depends(get_db)):
     return db.query(Download).filter(
         Download.is_active == True
     ).order_by(Download.display_order).all()
+
+
+@router.get("/deadlines")
+def get_deadlines(category: Optional[str] = None, db: Session = Depends(get_db)):
+    query = db.query(ConferenceDeadline).filter(ConferenceDeadline.is_active == True)
+    if category:
+        query = query.filter(ConferenceDeadline.category == category)
+    return query.order_by(ConferenceDeadline.display_order, ConferenceDeadline.deadline_date).all()

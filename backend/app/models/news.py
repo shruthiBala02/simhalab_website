@@ -11,6 +11,7 @@ class News(Base, TimestampMixin):
     summary = Column(String(300))
     content_html = Column(Text)
     image_path = Column(String)
+    extra_images_json = Column(Text)  # Optional JSON array of extra image paths
     source_name = Column(String)
     source_url = Column(String)
     published_date = Column(String, nullable=False)  # ISO date

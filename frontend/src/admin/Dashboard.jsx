@@ -10,6 +10,7 @@ const SIDEBAR_ITEMS = [
   { group: 'HOME', items: [
     { key: 'lab-head', label: 'About the Lab' },
     { key: 'news', label: 'News' },
+    { key: 'deadlines', label: 'Deadlines' },
     { key: 'openings', label: 'Openings' },
     { key: 'site-settings', label: 'Settings' },
   ]},
@@ -18,6 +19,7 @@ const SIDEBAR_ITEMS = [
   ]},
   { group: 'RESEARCH', items: [
     { key: 'research-areas', label: 'Research Areas' },
+    { key: 'projects', label: 'Projects' },
     { key: 'publications', label: 'Publications' },
   ]},
   { group: 'BLOG', items: [
@@ -183,11 +185,19 @@ const FORM_CONFIGS = {
   },
   projects: {
     label: 'Project',
-    listColumns: ['title', 'status', 'is_active'],
+    listColumns: ['title', 'people_text', 'status', 'is_active'],
     fields: [
       { name: 'title', label: 'Title', type: 'text', required: true },
-      { name: 'description_html', label: 'Description (HTML)', type: 'html' },
-      { name: 'image_path', label: 'Image', type: 'image', subdir: 'projects' },
+      { name: 'people_text', label: 'People Involved', type: 'text' },
+      { name: 'fields_text', label: 'Fields (comma separated)', type: 'text' },
+      { name: 'summary', label: 'Summary / Intro', type: 'textarea' },
+      { name: 'problem_statement', label: 'Real-World Problem Solved', type: 'textarea' },
+      { name: 'description_html', label: 'Full Details (HTML)', type: 'html' },
+      { name: 'papers_talks', label: 'Papers, Talks & Workshops', type: 'textarea' },
+      { name: 'research_direction', label: 'Current Research Direction', type: 'textarea' },
+      { name: 'links_json', label: 'Related Links JSON ([{title, url}])', type: 'json' },
+      { name: 'image_path', label: 'Primary Image', type: 'image', subdir: 'projects' },
+      { name: 'extra_images_json', label: 'Extra Images JSON (["/uploads/projects/..."])', type: 'json' },
       { name: 'status', label: 'Status', type: 'select', options: ['ongoing', 'completed'] },
       { name: 'start_date', label: 'Start Date', type: 'date' },
       { name: 'end_date', label: 'End Date', type: 'date' },
@@ -203,10 +213,34 @@ const FORM_CONFIGS = {
       { name: 'summary', label: 'Summary', type: 'textarea' },
       { name: 'content_html', label: 'Content (HTML)', type: 'html' },
       { name: 'image_path', label: 'Image', type: 'image', subdir: 'news' },
+      { name: 'extra_images_json', label: 'Extra Images JSON (["/uploads/news/..."])', type: 'json' },
       { name: 'source_name', label: 'Source Name', type: 'text' },
       { name: 'source_url', label: 'Source URL', type: 'text' },
       { name: 'published_date', label: 'Published Date', type: 'date' },
       { name: 'is_featured', label: 'Featured', type: 'boolean' },
+      { name: 'is_active', label: 'Active', type: 'boolean' },
+    ],
+  },
+  deadlines: {
+    label: 'Conference Deadline',
+    listColumns: ['name', 'category', 'deadline_display', 'is_active'],
+    fields: [
+      { name: 'name', label: 'Conference / Venue Name', type: 'text', required: true },
+      { name: 'category', label: 'Domain Category', type: 'select', options: [
+        { value: 'ml', label: 'ML & AI' },
+        { value: 'security', label: 'Security' },
+        { value: 'hardware', label: 'Hardware & VLSI' },
+        { value: 'industry', label: 'Industry / Fellowships' },
+      ] },
+      { name: 'rank', label: 'Rank / Type (e.g. A*, A, Fellowship)', type: 'text' },
+      { name: 'deadline_date', label: 'Deadline Date (for sorting & countdown)', type: 'date' },
+      { name: 'deadline_display', label: 'Deadline Display Text', type: 'text', required: true },
+      { name: 'workshop_info', label: 'Workshops & Tracks Info', type: 'text' },
+      { name: 'conference_dates', label: 'Conference Dates', type: 'text' },
+      { name: 'location', label: 'Location', type: 'text' },
+      { name: 'website_url', label: 'Official Website URL', type: 'text', required: true },
+      { name: 'is_workshop_only', label: 'Workshop-Only Entry', type: 'boolean' },
+      { name: 'display_order', label: 'Display Order', type: 'number' },
       { name: 'is_active', label: 'Active', type: 'boolean' },
     ],
   },
@@ -663,7 +697,8 @@ function ItemForm({ section, item, onSave, onCancel }) {
 // ─── Section Visibility Toggles ─────────────────────────────────────────────
 const VISIBILITY_KEYS = [
   { key: 'show_about', label: 'Show "About the Lab" section on home page' },
-  { key: 'show_news', label: 'Show "Recent News" section on home page' },
+  { key: 'show_news', label: 'Show "News & Top Scroller" section on home page' },
+  { key: 'show_deadlines', label: 'Show "Important 2027 Deadlines" section on home page' },
   { key: 'show_openings', label: 'Show "Openings" section on home page' },
 ]
 

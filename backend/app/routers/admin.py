@@ -16,7 +16,7 @@ from ..models import (
     PublicationAuthor, ResearchArea, Project, Tag, ProjectTag, ProjectMember,
     News, Event, GalleryCategory, GalleryImage, Testimonial, Sponsor, Link,
     Opening, Flowchart, FlowchartNode, FlowchartEdge, ContactInfo, BlogPost,
-    SiteSetting, AdminUser, Download,
+    SiteSetting, AdminUser, Download, ConferenceDeadline,
 )
 from ..utils.sanitize import sanitize_html
 from ..utils.upload import save_upload
@@ -38,13 +38,13 @@ IMPORT_CONFIGS = {
     "people": {
         "model": Person,
         "required": ["name"],
-        "fields": ["name","role","designation","department","category","email","phone",
-                   "github_url","google_scholar_url","personal_website_url","linkedin_url",
+        "fields": ["name","role","designation","department","category","bio_html","research_interests",
+                   "email","phone","github_url","google_scholar_url","personal_website_url","linkedin_url",
                    "orcid_url","display_order","is_active","image_filename"],
         "booleans": ["is_active"],
         "integers": ["display_order"],
-        "enums": {"category": ["faculty","postdoc","phd","ms","postbacc","project_associate","intern","alumni"]},
-        "defaults": {"category": "phd", "is_active": True, "display_order": 0},
+        "enums": {"category": ["faculty","postdoc","phd","postgraduate","undergraduate","postbacc","interns","staff","alumni"]},
+        "defaults": {"category": "postgraduate", "is_active": True, "display_order": 0},
         "virtual_fields": ["image_filename"],  # not stored directly on model
     },
     "publications": {
@@ -116,6 +116,17 @@ IMPORT_CONFIGS = {
         "dates": ["start_date","end_date"],
         "enums": {"announcement_type": ["recruitment","general","urgent"]},
         "defaults": {"announcement_type": "general", "is_active": True},
+    },
+    "deadlines": {
+        "model": ConferenceDeadline,
+        "required": ["name","category","deadline_display","website_url"],
+        "fields": ["name","category","rank","deadline_date","deadline_display","workshop_info",
+                   "conference_dates","location","website_url","is_workshop_only","display_order","is_active"],
+        "booleans": ["is_workshop_only","is_active"],
+        "integers": ["display_order"],
+        "dates": ["deadline_date"],
+        "enums": {"category": ["ml","security","hardware","industry"]},
+        "defaults": {"category": "ml", "is_workshop_only": False, "is_active": True, "display_order": 0},
     },
 }
 
@@ -1050,6 +1061,47 @@ def update_download(item_id: int, data: dict, db: Session = Depends(get_db)):
 @router.delete("/downloads/{item_id}")
 def delete_download(item_id: int, db: Session = Depends(get_db)):
     item = _get_or_404(db, Download, item_id)
+    db.delete(item)
+    db.commit()
+    return {"message": "Deleted"}
+
+
+# --- Conference Deadlines ---
+@router.get("/deadlines")
+def list_deadlines(db: Session = Depends(get_db)):
+    return db.query(ConferenceDeadline).order_by(
+        ConferenceDeadline.display_order, ConferenceDeadline.deadline_date
+    ).all()
+
+
+@router.get("/deadlines/{item_id}")
+def get_deadline(item_id: int, db: Session = Depends(get_db)):
+    return _get_or_404(db, ConferenceDeadline, item_id)
+
+
+@router.post("/deadlines")
+def create_deadline(data: dict, db: Session = Depends(get_db)):
+    item = ConferenceDeadline(**data)
+    db.add(item)
+    db.commit()
+    db.refresh(item)
+    return item
+
+
+@router.put("/deadlines/{item_id}")
+def update_deadline(item_id: int, data: dict, db: Session = Depends(get_db)):
+    item = _get_or_404(db, ConferenceDeadline, item_id)
+    for k, v in data.items():
+        if hasattr(item, k):
+            setattr(item, k, v)
+    db.commit()
+    db.refresh(item)
+    return item
+
+
+@router.delete("/deadlines/{item_id}")
+def delete_deadline(item_id: int, db: Session = Depends(get_db)):
+    item = _get_or_404(db, ConferenceDeadline, item_id)
     db.delete(item)
     db.commit()
     return {"message": "Deleted"}

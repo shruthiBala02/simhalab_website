@@ -47,6 +47,7 @@ export default function App() {
         <Route path="/people/alumni" element={<Alumni />} />
         <Route path="/research" element={<Research />} />
         <Route path="/research/:id" element={<ResearchDetail />} />
+        <Route path="/projects" element={<Projects />} />
         <Route path="/blog" element={<Blog />} />
         <Route path="/blog/:slug" element={<BlogPost />} />
         <Route path="/resources" element={<Resources />} />
@@ -55,7 +56,6 @@ export default function App() {
 
         {/* Removed routes → 404 */}
         <Route path="/publications" element={<NotFound />} />
-        <Route path="/projects" element={<NotFound />} />
         <Route path="/news-events" element={<NotFound />} />
         <Route path="/join-us" element={<NotFound />} />
         <Route path="/links" element={<NotFound />} />

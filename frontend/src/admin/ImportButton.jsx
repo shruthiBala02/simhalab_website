@@ -3,7 +3,7 @@ import api from '../utils/api'
 
 const IMPORTABLE = [
   'people','publications','projects','news','events',
-  'openings','testimonials','sponsors','announcements'
+  'openings','testimonials','sponsors','announcements','deadlines'
 ]
 
 export default function ImportButton({ section, onImported }) {

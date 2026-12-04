@@ -28,6 +28,7 @@ export default function Footer() {
           <h4>Quick Links</h4>
           <Link to="/people">People</Link>
           <Link to="/research">Research</Link>
+          <Link to="/projects">Projects</Link>
           <Link to="/blog">Blog</Link>
           <Link to="/resources">Resources</Link>
           <Link to="/gallery">Gallery</Link>
@@ -38,11 +39,10 @@ export default function Footer() {
           <h4>Contact</h4>
           <p>SIMHA Lab</p>
           <p>Wadhwani School of Data Science and AI</p>
+          <p>New Academic Complex 2 (NAC2)</p>
           <p>IIT Madras, Chennai - 600036</p>
-          <p>Tamil Nadu, India</p>
           <br />
-          <p>Phone: +91-44-2257-XXXX</p>
-          <p>Email: simha@iitm.ac.in</p>
+          <p>Email: patanjali@dsai.iitm.ac.in</p>
           <br />
           <div className="footer-map">
             <iframe

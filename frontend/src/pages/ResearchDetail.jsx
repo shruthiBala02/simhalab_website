@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { useParams } from 'react-router-dom'
+import { useParams, Link } from 'react-router-dom'
 import api from '../utils/api'
 import Breadcrumb from '../components/Breadcrumb'
 
@@ -36,7 +36,7 @@ export default function ResearchDetail() {
   if (loading) return <div className="section container"><p>Loading...</p></div>
   if (error || !data) return <div className="section container"><p>Research area not found.</p></div>
 
-  const { area, publications, contact_person } = data
+  const { area, publications, contact_person, projects } = data
 
   let links = []
   let media = []
@@ -107,6 +107,45 @@ export default function ResearchDetail() {
                 </li>
               ))}
             </ul>
+          </Section>
+        )}
+
+        {/* Projects */}
+        {projects && projects.length > 0 && (
+          <Section title="Projects">
+            <div className="card-grid">
+              {projects.map(proj => (
+                <div key={proj.id} className="card">
+                  {proj.image_path && (
+                    <img
+                      src={getUploadUrl(proj.image_path)}
+                      alt={proj.title}
+                      className="card-image"
+                      style={{ objectFit: 'cover' }}
+                    />
+                  )}
+                  <div className="card-body">
+                    <h3 style={{ fontSize: '1.05rem', marginBottom: '0.35rem' }}>{proj.title}</h3>
+                    {proj.people_text && (
+                      <p style={{ fontSize: '0.82rem', color: 'var(--color-secondary)', fontWeight: 600, marginBottom: '0.4rem' }}>
+                        Team: {proj.people_text}
+                      </p>
+                    )}
+                    {proj.summary && (
+                      <p className="card-text" style={{ fontSize: '0.86rem' }}>
+                        {proj.summary.length > 160 ? proj.summary.slice(0, 160) + '…' : proj.summary}
+                      </p>
+                    )}
+                    <Link
+                      to="/projects"
+                      style={{ display: 'inline-block', marginTop: '0.75rem', fontSize: '0.85rem', fontWeight: 600, color: 'var(--color-secondary)' }}
+                    >
+                      View in Projects →
+                    </Link>
+                  </div>
+                </div>
+              ))}
+            </div>
           </Section>
         )}
 

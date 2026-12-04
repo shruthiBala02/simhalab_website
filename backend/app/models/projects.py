@@ -34,8 +34,16 @@ class Project(Base, TimestampMixin):
 
     id = Column(Integer, primary_key=True, index=True)
     title = Column(String, nullable=False)
+    summary = Column(Text)
+    problem_statement = Column(Text)
     description_html = Column(Text)
+    fields_text = Column(String)
+    people_text = Column(String)
+    papers_talks = Column(Text)
+    links_json = Column(Text)
+    research_direction = Column(Text)
     image_path = Column(String)
+    extra_images_json = Column(Text)
     status = Column(String, nullable=False, default="ongoing")  # ongoing, completed
     start_date = Column(String)
     end_date = Column(String)

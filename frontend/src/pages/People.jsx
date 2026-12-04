@@ -23,7 +23,12 @@ const CATEGORY_ORDER = [
 
 function PersonCard({ person }) {
   const bio = stripHtml(person.bio_html)
-  const snippet = bio.length > 120 ? bio.slice(0, 120) + '…' : bio
+  const snippet = bio.length > 160 ? bio.slice(0, 160) + '…' : bio
+  let interests = []
+  try {
+    const parsed = JSON.parse(person.research_interests || '[]')
+    if (Array.isArray(parsed)) interests = parsed.filter(Boolean)
+  } catch {}
 
   return (
     <div style={{
@@ -34,7 +39,7 @@ function PersonCard({ person }) {
       <img
         src={getUploadUrl(person.photo_path || '/uploads/people/placeholder.png')}
         alt={person.name}
-        style={{ width: '100px', height: '120px', objectFit: 'cover', borderRadius: '8px',
+        style={{ width: '100px', height: '120px', objectFit: 'cover', objectPosition: 'center top', borderRadius: '8px',
                  flexShrink: 0, border: '2px solid var(--color-border)' }}
       />
       <div style={{ flex: 1, minWidth: 0 }}>
@@ -56,10 +61,29 @@ function PersonCard({ person }) {
             {snippet}
           </p>
         )}
+        {interests.length > 0 && (
+          <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap', marginBottom: '0.55rem' }}>
+            {interests.map((topic, idx) => (
+              <span key={idx} className="deadline-badge deadline-badge-ml">{topic}</span>
+            ))}
+          </div>
+        )}
         <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', fontSize: '0.82rem' }}>
           {person.personal_website_url && (
             <a href={person.personal_website_url} target="_blank" rel="noopener noreferrer"
                style={{ color: 'var(--color-secondary)' }}>🔗 Website</a>
+          )}
+          {person.github_url && (
+            <a href={person.github_url} target="_blank" rel="noopener noreferrer"
+               style={{ color: 'var(--color-secondary)' }}>GitHub</a>
+          )}
+          {person.google_scholar_url && (
+            <a href={person.google_scholar_url} target="_blank" rel="noopener noreferrer"
+               style={{ color: 'var(--color-secondary)' }}>Scholar</a>
+          )}
+          {person.linkedin_url && (
+            <a href={person.linkedin_url} target="_blank" rel="noopener noreferrer"
+               style={{ color: 'var(--color-secondary)' }}>LinkedIn</a>
           )}
           {person.email && (
             <a href={`mailto:${person.email}`} style={{ color: 'var(--color-secondary)' }}>
@@ -140,7 +164,7 @@ export default function People() {
               }}>
                 {cat.label}
               </h2>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+              <div className="people-grid">
                 {people.map(p => <PersonCard key={p.id} person={p} />)}
               </div>
             </div>

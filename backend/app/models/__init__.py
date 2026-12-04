@@ -17,6 +17,7 @@ from .contact import ContactInfo
 from .blog import BlogPost
 from .settings import SiteSetting
 from .downloads import Download
+from .deadlines import ConferenceDeadline
 
 __all__ = [
     "AdminUser",
@@ -37,4 +38,5 @@ __all__ = [
     "BlogPost",
     "SiteSetting",
     "Download",
+    "ConferenceDeadline",
 ]

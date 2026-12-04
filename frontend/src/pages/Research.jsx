@@ -39,28 +39,14 @@ export default function Research() {
               return (
                 <div
                   key={area.id}
+                  className="media-row-card"
                   onClick={() => navigate(`/research/${area.id}`)}
-                  style={{
-                    display: 'flex', gap: '1.5rem', alignItems: 'flex-start',
-                    padding: '1.25rem', background: 'var(--color-surface)',
-                    border: '1px solid var(--color-border)', borderRadius: '12px',
-                    cursor: 'pointer', transition: 'box-shadow 0.2s, transform 0.2s',
-                  }}
-                  onMouseEnter={e => {
-                    e.currentTarget.style.boxShadow = '0 6px 20px var(--color-card-shadow)'
-                    e.currentTarget.style.transform = 'translateY(-2px)'
-                  }}
-                  onMouseLeave={e => {
-                    e.currentTarget.style.boxShadow = 'none'
-                    e.currentTarget.style.transform = 'none'
-                  }}
                 >
                   {area.image_path && (
                     <img
                       src={getUploadUrl(area.image_path)}
                       alt={area.title}
-                      style={{ width: '200px', height: '140px', objectFit: 'cover',
-                               borderRadius: '8px', flexShrink: 0 }}
+                      className="media-row-thumb"
                     />
                   )}
                   <div style={{ flex: 1, minWidth: 0 }}>

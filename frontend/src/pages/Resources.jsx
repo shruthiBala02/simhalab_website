@@ -134,7 +134,7 @@ export default function Resources() {
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                     <h3 style={{ fontSize: '1rem', color: 'var(--color-text)' }}>{dl.title}</h3>
                     <span style={{
-                      fontSize: '0.7rem', background: 'var(--color-primary)', color: '#000',
+                      fontSize: '0.7rem', background: 'var(--color-primary)', color: 'var(--color-primary-contrast)',
                       padding: '0.15rem 0.5rem', borderRadius: '4px',
                       textTransform: 'uppercase', fontWeight: 700,
                     }}>

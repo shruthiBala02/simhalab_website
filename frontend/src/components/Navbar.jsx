@@ -10,6 +10,7 @@ const navLinks = [
   { path: '/', label: 'Home' },
   { path: '/people', label: 'People' },
   { path: '/research', label: 'Research' },
+  { path: '/projects', label: 'Projects' },
   { path: '/blog', label: 'Blog' },
   { path: '/resources', label: 'Resources' },
   { path: '/gallery', label: 'Gallery' },
